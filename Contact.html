@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Contact</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+    body {
+        margin: 0;
+        font-family: 'Montserrat', sans-serif;
+        background: #fff7f0;
+        color: #333;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding-top: 100px; /* espace pour la nav */
+    }
+
+    nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: #fff;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        display: flex;
+        justify-content: center;
+        padding: 15px 0;
+        z-index: 1000;
+    }
+
+    nav a {
+        margin: 0 15px;
+        text-decoration: none;
+        font-weight: bold;
+        color: #111;
+        font-size: 16px;
+        transition: color 0.3s, text-shadow 0.3s;
+    }
+
+    nav a:hover {
+        color: #ff4c4c;
+        text-shadow: 0 0 3px #ff4c4c;
+    }
+
+    nav a.active {
+        color: #ff4c4c;
+        text-shadow: 0 0 3px #ff4c4c;
+    }
+
+    .contact-container {
+        background: #fff;
+        padding: 50px 40px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        max-width: 600px;
+        width: 90%;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 48px;
+        color: #ff4c4c;
+        margin-bottom: 20px;
+    }
+
+    p.intro {
+        font-size: 18px;
+        color: #555;
+        margin-bottom: 40px;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        text-align: left;
+    }
+
+    label {
+        font-weight: 600;
+        color: #ff4c4c;
+        margin-bottom: 5px;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 12px 15px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+        transition: border 0.3s;
+    }
+
+    input:focus, textarea:focus {
+        border-color: #ff4c4c;
+        outline: none;
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .btn-contact {
+        background-color: #ff4c4c;
+        color: #fff;
+        font-weight: 600;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 18px;
+        transition: background 0.3s, transform 0.2s;
+        text-align: center;
+    }
+
+    .btn-contact:hover {
+        background-color: #ff1f1f;
+        transform: scale(1.05);
+    }
+
+    /* Style pour le téléchargement du CV */
+    .download-cv {
+        margin-top: 30px;
+        font-size: 16px;
+        color: #ff4c4c;
+        font-weight: bold;
+        text-decoration: underline;
+        cursor: pointer;
+        transition: color 0.3s;
+    }
+
+    .download-cv:hover {
+        color: #ff1f1f;
+    }
+
+    @media (max-width: 480px) {
+        h1 { font-size: 36px; }
+        input, textarea { font-size: 14px; }
+        .btn-contact { font-size: 16px; padding: 10px 25px; }
+    }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <a href="profil.html">Profil</a>
+    <a href="Ma passion.html">Ma passion</a>
+    <a href="Mon style.html">Mon style</a>
+    <a href="Mes travaux.html">Mes travaux</a>
+    <a href="iMovie.html">iMovie</a>
+    <a href="Logic Pro.html">Logic Pro</a>
+    <a href="Sur scène.html">Sur scène</a>
+    <a href="Mon Album.html">Mon Album</a>
+    <a href="Contact.html" class="active">Contact</a>
+</nav>
+
+<div class="contact-container">
+    <h1>Contactez-moi</h1>
+    <p class="intro">Vous pouvez me contacter pour toutes vos questions, projets ou collaborations.</p>
+
+    <!-- Formulaire avec Formspree -->
+    <form action="https://formspree.io/f/mwkajbwp" method="POST">
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+
+        <label for="prenom">Prénom</label>
+        <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Votre adresse email" required>
+
+        <label for="tel">Téléphone</label>
+        <input type="tel" id="tel" name="tel" placeholder="Votre numéro de téléphone">
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Écrivez votre message ici…" required></textarea>
+
+        <button type="submit" class="btn-contact">Envoyer</button>
+    </form>
+
+    <!-- Lien pour télécharger le CV -->
+    <a href="CV.pdf" download class="download-cv">Télécharge mon CV</a>
+</div>
+<div style="
+    margin-top: 120px;
+    padding: 25px 30px;
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: left;
+
+    color: #8b0000;
+    opacity: 0.95;
+    filter: blur(0.6px);
+    text-shadow: 0 0 6px rgba(139,0,0,0.5);
+">
+    © 2025 Hauldebaum William<br>
+    HEAJ – Relations publiques / Journalisme<br>
+    Bachelier 3e année<br>
+    hauldebaum_william@icloud.com
+</div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+nav a.active {
+    color: #ff0000; /* rouge flash */
+    font-weight: bold; /* texte en gras */
+}

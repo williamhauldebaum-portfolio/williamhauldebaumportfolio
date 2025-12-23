@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Ma passion</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: #111;
+        text-align: center;
+        overflow-x: hidden;
+        position: relative;
+    }
+
+    /* === Fond dégradé animé sur pseudo-élément === */
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1; /* derrière tout le reste */
+        background: linear-gradient(
+            120deg,
+            #e6e6e6,
+            #f7f6f2,
+            #ededed,
+            #ffffff
+        );
+        background-size: 400% 400%;
+        animation: backgroundFlow 35s ease infinite;
+    }
+
+    @keyframes backgroundFlow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* === Image de chaîne diagonale en fond === */
+    .diagonal-bg {
+        position: absolute;
+        top: -150px;
+        left: -150px;
+        width: 140%;
+        height: 400px;
+        background-image: url('chaine.png');
+        background-size: cover;
+        background-repeat: no-repeat;
+        transform: rotate(-20deg);
+        z-index: 0;
+        opacity: 0.3;
+    }
+
+    body::after {
+        content: "⭐️";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 200%;
+        height: 200%;
+        font-size: 22px;
+        color: #e0e0e0;
+        z-index: 0;
+        pointer-events: none;
+        white-space: pre-wrap;
+        line-height: 40px;
+    }
+
+    nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background-color: rgba(255,255,255,0.95);
+        padding: 12px 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    nav a {
+        margin: 0 12px;
+        text-decoration: none;
+        font-weight: bold;
+        color: #111;
+        font-size: 16px;
+        transition: color 0.3s, text-shadow 0.3s;
+        position: relative;
+        z-index: 1;
+    }
+
+    nav a:hover,
+    nav a.active {
+        color: #ff0000;
+        text-shadow: 0 0 5px #ff0000;
+    }
+
+    .container {
+        margin-top: 90px;
+        padding: 10px;
+        z-index: 1;
+        position: relative;
+    }
+
+    h1 {
+        font-size: 50px;
+        color: #ff0000;
+        margin-bottom: 15px;
+        text-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+    }
+
+    .citation {
+        font-size: 22px;
+        color: #ff0000;
+        font-style: italic;
+        margin-bottom: 20px;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .texte {
+        font-size: 18px;
+        line-height: 1.6;
+        max-width: 850px;
+        margin: 0 auto 25px auto;
+        text-align: justify;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .carousel {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        overflow-x: auto;
+        padding: 20px 0;
+        scroll-behavior: smooth;
+        margin-bottom: 40px;
+    }
+
+    .carousel::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    .carousel::-webkit-scrollbar-thumb {
+        background: #ccc;
+        border-radius: 4px;
+    }
+
+    .carousel img {
+        width: 250px;  
+        height: 250px; 
+        clip-path: polygon(
+            50% 0%, 61% 35%, 98% 35%, 
+            68% 57%, 79% 91%, 50% 70%, 
+            21% 91%, 32% 57%, 2% 35%, 
+            39% 35%
+        );
+        object-fit: cover;
+        flex-shrink: 0;
+        box-shadow: 0 12px 20px rgba(0,0,0,0.3);
+        transition: transform 0.5s, filter 0.5s;
+    }
+
+    .carousel img:hover {
+        transform: scale(1.05) rotateY(180deg);
+        filter: brightness(1.1);
+    }
+
+    .back-link {
+        display: block;
+        margin-bottom: 15px;
+        font-weight: bold;
+        color: #111;
+        text-decoration: underline;
+        margin-top: 100px;
+    }
+
+    .personal-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+        flex-wrap: wrap;
+        margin-bottom: 50px;
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .personal-text {
+        flex: 0 0 45%;
+        font-size: 18px;
+        line-height: 1.6;
+        text-align: center;
+    }
+
+    .personal-images {
+        flex: 0 0 45%;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .personal-images img {
+        width: 180px;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 15px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+        transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    .personal-images img:hover {
+        transform: scale(1.05);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    }
+
+</style>
+</head>
+<body>
+
+<!-- Image de fond diagonale -->
+<div class="diagonal-bg"></div>
+
+<nav>
+    <a href="profil.html">Profil</a>
+    <a href="Ma passion.html" class="active">Ma passion</a>
+    <a href="Mon style.html">Mon Style</a>
+    <a href="Mes travaux.html">Mes Travaux</a>
+    <a href="iMovie.html">iMovie</a>
+    <a href="Logic Pro.html">Logic Pro</a>
+    <a href="Sur scène.html">Sur scène</a>
+    <a href="Mon Album.html">Mon Album</a>
+    <a href="Contact.html">Contact</a>
+</nav>
+
+<div class="container">
+    <a href="index.html" class="back-link">← Retour à l’accueil</a>
+    <h1>LA MUSIQUE : Ma passion</h1>
+    <div class="citation">“JE TESTE BEAUCOUP DE CHOSES”</div>
+
+    <div class="texte">
+        Je fais de la musique depuis bientôt six ans. J’ai commencé après le Covid en faisant des prods, mais j’ai vite réalisé que ce n’était pas vraiment mon point fort. Alors, j’ai décidé de me lancer dans la création de mes propres morceaux en écrivant sur des “type beat” que je trouvais sur YouTube. Je suis entièrement autodidacte. J’ai appris à mixer mes sons et à trouver moi-même les presets adaptés à ma voix.
+    </div>
+
+    <div class="carousel">
+        <img src="scene.jpg" alt="Scène 1">
+        <img src="scene2.jpg" alt="Scène 2">
+        <img src="scene3.png" alt="Scène 3">
+    </div>
+
+    <div class="texte">
+        …Je suis entièrement autodidacte. J’ai appris à mixer mes sons et à trouver moi-même les presets adaptés à ma voix. J’adore sentir une petite pression, ça me pousse à être plus inventif et à expérimenter sans limites. Chaque morceau devient un terrain de jeu où je peux tester des idées folles, mélanger des sons inattendus, et voir jusqu’où je peux aller. C’est ce côté un peu audacieux, un peu imprévisible, qui me fait vibrer et qui rend chaque production unique. Quand je compose, je me perds dans le rythme, les harmonies, et parfois je découvre des sons que je n’aurais jamais imaginés. C’est un vrai kiff, un mélange de liberté totale et de défi personnel, et c’est ce qui me donne envie de continuer, encore et encore.
+    </div>
+
+    <div class="personal-section">
+        <div class="personal-text">
+            Les gens me considèrent comme quelqu’un de vrai, direct et honnête. Je suis sincère et je base mes relations sur la confiance et la transparence. Je n’ai pas beaucoup d’amis, mais pour moi, il n’en faut pas beaucoup pour savoir lesquels sont les bons donc je privilégie la qualité à la quantité. Je suis souriant la plupart du temps, joyeux, et j’ai une joie de vivre qui dépasse souvent l’entendement. Les gens savent qu’ils peuvent compter sur moi.
+        </div>
+        <div class="personal-images">
+            <img src="photo1.jpg" alt="Photo 1">
+            <img src="photo2.jpg" alt="Photo 2">
+            <img src="photo3.png" alt="Photo 3">
+        </div>
+    </div>
+
+</div>
+
+<div style="
+    margin-top: 120px;
+    padding: 25px 30px;
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: left;
+    color: #8b0000;
+    opacity: 0.95;
+    filter: blur(0.6px);
+    text-shadow: 0 0 6px rgba(139,0,0,0.5);
+">
+    © 2025 Hauldebaum William<br>
+    HEAJ – Relations publiques / Journalisme<br>
+    Bachelier 3e année<br>
+    hauldebaum_william@icloud.com
+</div>
+
+</body>
+</html>

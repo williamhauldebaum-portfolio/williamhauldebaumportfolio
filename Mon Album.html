@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Mon Album - She Loves Foji</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Raleway:wght@700&display=swap');
+
+    body {
+        margin: 0;
+        font-family: 'Montserrat', sans-serif;
+        background-color: #fdfaf5;
+        color: #333;
+        overflow-x: hidden;
+        text-align: center;
+    }
+
+    /* === Navigation fixe en haut === */
+    nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: #fff;
+        border-bottom: 2px solid #ff4c4c;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        display: flex;
+        justify-content: center;
+        padding: 15px 0;
+        z-index: 1000;
+    }
+
+    nav a {
+        margin: 0 15px;
+        text-decoration: none;
+        font-weight: bold;
+        color: #111;
+        font-size: 16px;
+        transition: color 0.3s, text-shadow 0.3s;
+    }
+
+    nav a:hover {
+        color: #ff4c4c;
+        text-shadow: 0 0 3px #ff4c4c;
+    }
+
+    nav a.active {
+        color: #ff4c4c;
+        text-shadow: 0 0 3px #ff4c4c;
+    }
+
+    /* === Titre imposant flou et rouge === */
+    .album-title {
+        font-family: 'Raleway', sans-serif;
+        font-size: 100px;
+        color: rgba(255,76,76,0.2);
+        margin-top: 120px; /* espace nav */
+        margin-bottom: 50px;
+        filter: blur(2px);
+        letter-spacing: 8px;
+        position: relative;
+    }
+
+    .album-title::after {
+        content: "SHE LOVES FOJI";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #ff4c4c;
+        filter: blur(0);
+    }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding-bottom: 100px;
+    }
+
+    /* === Flip card album === */
+    .flip-card {
+        background-color: transparent;
+        width: 300px;
+        height: 300px;
+        perspective: 1000px;
+    }
+
+    .flip-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        transition: transform 0.8s;
+        transform-style: preserve-3d;
+    }
+
+    .flip-card:hover .flip-card-inner {
+        transform: rotateY(180deg);
+    }
+
+    .flip-card-front, .flip-card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .flip-card-front img, .flip-card-back img {
+        width: 100%;
+        height: 100%;
+        border-radius: 20px;
+        object-fit: cover;
+    }
+
+    .flip-card-back {
+        transform: rotateY(180deg);
+    }
+
+    /* === Liste des titres numérotée === */
+    .tracklist {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .tracklist div {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        font-size: 22px;
+        color: #333;
+        letter-spacing: 2px;
+    }
+
+    .tracklist div::before {
+        content: counter(track) ". ";
+        counter-increment: track;
+        font-weight: 700;
+        color: #ff4c4c;
+    }
+
+    .tracklist {
+        counter-reset: track;
+    }
+
+    .album-desc {
+        max-width: 700px;
+        margin-top: 40px;
+        font-size: 16px;
+        color: #555;
+        line-height: 1.6;
+        text-align: center;
+        padding: 0 20px;
+    }
+
+    /* === Boutons liens musique / réseaux === */
+    .link-button {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 12px 25px;
+        font-weight: 700;
+        font-size: 18px;
+        border-radius: 25px;
+        text-decoration: none;
+        transition: transform 0.2s;
+    }
+
+    .spotify-link {
+        background-color: #1DB954;
+        color: #fff;
+    }
+
+    .spotify-link:hover {
+        background-color: #1ed760;
+        transform: scale(1.05);
+    }
+
+    .apple-link {
+        background-color: #FA233B;
+        color: #fff;
+    }
+
+    .apple-link:hover {
+        background-color: #ff4c5a;
+        transform: scale(1.05);
+    }
+
+    .instagram-link {
+        background-color: #E1306C;
+        color: #fff;
+    }
+
+    .instagram-link:hover {
+        background-color: #ff4c7a;
+        transform: scale(1.05);
+    }
+
+    @media (max-width: 600px) {
+        .album-title { font-size: 60px; letter-spacing: 4px; }
+        .flip-card { width: 250px; height: 250px; }
+        .tracklist div { font-size: 18px; }
+        .link-button { font-size: 16px; padding: 10px 20px; }
+    }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <a href="profil.html">Profil</a>
+    <a href="Ma passion.html">Ma passion</a>
+    <a href="Mon style.html">Mon style</a>
+    <a href="Mes travaux.html">Mes travaux</a>
+    <a href="iMovie.html">iMovie</a>
+    <a href="Logic Pro.html">Logic Pro</a>
+    <a href="Sur scène.html">Sur scène</a>
+    <a href="Mon Album.html" class="active">Mon Album</a>
+    <a href="Contact.html">Contact</a>
+</nav>
+
+<div class="album-title">SHE LOVES FOJI</div>
+
+<div class="container">
+
+    <!-- Flip card album -->
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">
+                <img src="album1.jpg" alt="Album recto">
+            </div>
+            <div class="flip-card-back">
+                <img src="album2.jpg" alt="Album verso">
+            </div>
+        </div>
+    </div>
+
+    <!-- Liste des titres numérotée -->
+    <div class="tracklist">
+        <div>MANNEQUIN</div>
+        <div>KO</div>
+        <div>PARIS W/ MAIN BITCH</div>
+        <div>INTERLUDE.LOV</div>
+        <div>GAUCHO</div>
+        <div>CONTINUER D'ÊTRE TRISTE</div>
+        <div>BON VENT</div>
+        <div>LDN OU NYC</div>
+    </div>
+
+    <!-- Description -->
+    <div class="album-desc">
+        Mon projet est composé de huit titres avec une intro, une interlude pour marquer une transition et une outro.  
+        J’ai commencé cet album grâce au morceau “LDN ou NYC”, c’est à partir de ce son que j’ai eu le déclic et que j’ai décidé de me lancer dans l’écriture de cet album.
+    </div>
+
+    <!-- Liens musique et réseaux -->
+    <a class="link-button spotify-link" href="https://open.spotify.com/intl-fr/artist/2VhsOuNRHCLJvuEFAIp5G5?si=7S9SzKMES9uiasEegqGhWg" target="_blank">
+        Écouter sur Spotify
+    </a>
+    <a class="link-button apple-link" href="https://music.apple.com/be/album/torride/1813417049?i=1813417050&l=fr-FR" target="_blank">
+        Écouter sur Apple Music
+    </a>
+    <a class="link-button instagram-link" href="https://www.instagram.com/william_hauldebaum?igsh=MXh6MTdsNWFiN3c2Zw%3D%3D&utm_source=qr" target="_blank">
+        Mon Instagram
+    </a>
+
+</div>
+<div style="
+    margin-top: 120px;
+    padding: 25px 30px;
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: left;
+
+    color: #8b0000;
+    opacity: 0.95;
+    filter: blur(0.6px);
+    text-shadow: 0 0 6px rgba(139,0,0,0.5);
+">
+    © 2025 Hauldebaum William<br>
+    HEAJ – Relations publiques / Journalisme<br>
+    Bachelier 3e année<br>
+    hauldebaum_william@icloud.com
+</div>
+</body>
+</html>

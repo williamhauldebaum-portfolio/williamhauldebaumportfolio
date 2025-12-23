@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>PROFIL</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body, html {
+        width: 100%;
+        height: 100%;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #696969 30%, #f7f6f2 70%);
+        color: #111;
+    }
+
+    .back {
+        padding: 20px;
+        text-align: left;
+        position: relative;
+        z-index: 2;
+    }
+
+    .back a {
+        font-weight: bold;
+        color: #111;
+        text-decoration: underline;
+    }
+
+    .container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: calc(100vh - 60px);
+        position: relative;
+        z-index: 2;
+        gap: 40px;
+        padding: 50px 50px 0 50px;
+    }
+
+    .photo {
+        flex: 0 0 auto;
+        position: relative;
+        z-index: 2;
+        margin-left: -150px;
+    }
+
+    .photo img {
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    }
+
+    .content {
+        flex: 1;
+        z-index: 2;
+        max-width: 600px;
+    }
+
+    .nom {
+        color: #ff0000;
+        font-size: 60px;
+        font-weight: bold;
+    }
+
+    .content h2 {
+        letter-spacing: 5px;
+        font-weight: 400;
+        font-size: 24px;
+        margin-bottom: 30px;
+    }
+
+    .content p {
+        font-size: 20px;
+        line-height: 1.8;
+        margin-bottom: 30px;
+    }
+
+    .contact {
+        display: flex;
+        gap: 30px;
+        align-items: center;
+        font-size: 16px;
+    }
+
+    nav {
+        margin-top: 40px;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    nav a {
+        margin: 0 10px;
+        text-decoration: none;
+        font-weight: bold;
+        color: #111;
+    }
+
+    nav a:hover {
+        text-decoration: underline;
+    }
+
+    nav a.active {
+        color: #ff0000;
+        font-weight: bold;
+        text-shadow: 0 0 3px #ff0000;
+    }
+
+    /* Image séparatrice pleine largeur */
+    .separator {
+        margin: 0;
+        padding: 0;
+    }
+
+    .separator img {
+        width: 100%;
+        height: auto;
+        display: block;
+        filter: drop-shadow(0 5px 15px rgba(0,0,0,0.4));
+    }
+
+    /* Section joie de vivre et photos */
+    .joie {
+        text-align: center;
+        margin-top: 60px;
+        padding: 40px 20px;
+    }
+
+    .joie h3 {
+        font-size: 28px;
+        color: #ff4500;
+        margin-bottom: 30px;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    .photos {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    .photos img {
+        width: 200px;
+        height: 200px;
+        border-radius: 20px;
+        object-fit: cover;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .photos img:hover {
+        transform: translateY(-10px) rotate(-2deg);
+        box-shadow: 0 15px 25px rgba(0,0,0,0.6);
+    }
+
+</style>
+</head>
+<body>
+
+<div class="back">
+    <a href="index.html">← Retour à l’accueil</a>
+</div>
+
+<div class="container">
+    <div class="photo">
+        <img src="deuxmoi.jpg" alt="Photo de William">
+    </div>
+    <div class="content">
+        <h1><span class="nom">William Hauldebaum</span></h1>
+        <h2>OU FOJI</h2>
+        <p>
+            Je m’appelle William, j’ai 22 ans. Je suis en dernière année d’études en relations publiques. 
+            J’ai appris pas mal de choses, mais j’aimerais en apprendre davantage dans la musique, car c’est ma passion. 
+            C’est ce que je fais la plupart du temps, et je rêve de faire carrière dedans. 
+            Je donnerais n’importe quoi pour réussir dans ce domaine. 
+            Je suis extrêmement bon en communication, je pense que c’est ma principale qualité, 
+            et ma joie de vivre au quotidien en est une autre.
+        </p>
+        <div class="contact">
+            <div> +32 471 87 67 04</div>
+            <div> hauldebaum_william@hotmail.com</div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Image séparatrice pleine largeur -->
+<div class="separator">
+    <img src="belge.png" alt="Séparateur">
+</div>
+
+<!-- Section joie de vivre et photos -->
+<div class="joie">
+    <h3>MA JOIE DE VIVRE - MOI</h3>
+    <div class="photos">
+        <img src="smile.HEIC" alt="Smile 1">
+        <img src="smile1.HEIC" alt="Smile 2">
+        <img src="smile3.HEIC" alt="Smile 3">
+    </div>
+    
+    <nav>
+    <a href="profil.html" class="active">Profil</a>
+    <a href="Ma passion.html">Ma passion</a>
+    <a href="Mon style.html">Mon style</a>
+    <a href="Mes travaux.html">Mes travaux</a>
+    <a href="iMovie.html">iMovie</a>
+    <a href="Logic Pro.html">Logic Pro</a>
+    <a href="Sur scène.html">Sur scène</a>
+    <a href="Mon Album.html">Mon Album</a>
+    <a href="Contact.html">Contact</a>
+
+    
+</nav>
+</div>
+<div style="
+    margin-top: 120px;
+    padding: 25px 30px;
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: left;
+
+    color: #8b0000;
+    opacity: 0.95;
+    filter: blur(0.6px);
+    text-shadow: 0 0 6px rgba(139,0,0,0.5);
+">
+    © 2025 Hauldebaum William<br>
+    HEAJ – Relations publiques / Journalisme<br>
+    Bachelier 3e année<br>
+    hauldebaum_william@icloud.com
+</div>
+</body>
+</html>

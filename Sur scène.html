@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Sur scène</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Garet:wght@400;700&display=swap');
+
+    body {
+        margin: 0;
+        font-family: 'Garet', Arial, sans-serif;
+        color: #fff;
+        overflow-x: hidden;
+        position: relative;
+    }
+
+    /* === Fond gris taupe avec grain et pois animés === */
+    .background {
+        position: fixed;
+        top:0; left:0;
+        width: 100%; height: 100%;
+        background-color: #3c3a36;
+        z-index: 0;
+        pointer-events: none;
+    }
+    .dots {
+        position: absolute;
+        top:0; left:0;
+        width: 100%; height: 100%;
+        background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+                          radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+        background-size: 30px 30px, 60px 60px;
+        animation: moveDots 20s linear infinite;
+    }
+    @keyframes moveDots {
+        0% { background-position: 0 0, 0 0; }
+        100% { background-position: 100px 100px, -100px 50px; }
+    }
+
+    /* === Navigation === */
+    nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background-color: rgba(0,0,0,0.4);
+        padding: 12px 0;
+        text-align: center;
+        z-index: 1000;
+    }
+    nav a {
+        margin: 0 12px;
+        text-decoration: none;
+        font-weight: bold;
+        color: #fff;
+        font-size: 16px;
+        transition: color 0.3s, text-shadow 0.3s;
+    }
+    nav a:hover,
+    nav a.active {
+        color: #ff0000;
+        text-shadow: 0 0 5px #ff0000;
+    }
+
+    .container {
+        margin-top: 100px;
+        padding: 40px 20px;
+        position: relative;
+        z-index: 1;
+        text-align: center;
+    }
+
+    /* === Titre néon avec glow + clignotement === */
+    h1 {
+        font-size: 90px;
+        color: #ff0000;
+        text-shadow: 0 0 8px #ff0000, 0 0 20px #ff0000, 0 0 40px rgba(255,0,0,0.8);
+        margin-bottom: 30px;
+        position: relative;
+        display: inline-block;
+        transition: 0.3s;
+    }
+    h1:hover {
+        animation: blink 0.5s infinite;
+    }
+    @keyframes blink {
+        0%, 50%, 100% { text-shadow: 0 0 8px #ff0000, 0 0 20px #ff0000, 0 0 40px rgba(255,0,0,0.8);}
+        25%, 75% { text-shadow: 0 0 2px #ff0000, 0 0 5px #ff0000, 0 0 10px rgba(255,0,0,0.4);}
+    }
+
+    /* ≡ Texte descriptif ≡ */
+    .scene-text {
+        font-size: 28px;
+        margin: 30px auto 50px auto;
+        max-width: 900px;
+        line-height: 1.8;
+        text-shadow: 0 0 8px rgba(0,0,0,0.5);
+    }
+
+    /* === Galerie photos concert === */
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        justify-items: center;
+        z-index: 1;
+        position: relative;
+    }
+
+    .gallery img {
+        width: 100%;
+        max-width: 320px;
+        border-radius: 15px;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+        transition: transform 0.5s ease, filter 0.5s ease;
+        cursor: pointer;
+        z-index: 1;
+        position: relative;
+    }
+    .gallery img:hover {
+        transform: scale(1.15) rotateZ(-1deg);
+        filter: brightness(1.1) contrast(1.2) saturate(1.3) blur(0.3px);
+        z-index: 2;
+    }
+
+    /* === Lightbox full screen au clic === */
+    .lightbox {
+        display: none;
+        position: fixed;
+        top:0; left:0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.9);
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+    }
+    .lightbox img {
+        max-width: 90%;
+        max-height: 90%;
+        border-radius: 15px;
+    }
+    input[type=checkbox] {
+        display: none;
+    }
+    input[type=checkbox]:checked + .lightbox {
+        display: flex;
+    }
+
+    @media (max-width: 700px) {
+        h1 { font-size: 60px; }
+        .scene-text { font-size: 22px; }
+        .gallery img { max-width: 90%; }
+    }
+</style>
+</head>
+<body>
+
+<div class="background">
+    <div class="dots"></div>
+</div>
+
+<nav>
+    <a href="profil.html">Profil</a>
+    <a href="Ma passion.html">Ma passion</a>
+    <a href="Mon style.html">Mon style</a>
+    <a href="Mes travaux.html">Mes travaux</a>
+    <a href="iMovie.html">iMovie</a>
+    <a href="Logic Pro.html">Logic Pro</a>
+    <a href="Sur scène.html" class="active">Sur scène</a>
+    <a href="Mon Album.html">Mon Album</a>
+    <a href="Contact.html">Contact</a>
+</nav>
+
+<div class="container">
+
+    <h1>Sur scène</h1>
+
+    <p class="scene-text">
+        J’ai eu l’opportunité de performer aux côtés de Caballero et JeanJass sur scène en septembre 2024, devant près de 2 500 personnes, 
+        ainsi qu’à la Botanique avec le rappeur français Nelick devant environ 600 personnes.
+    </p>
+
+    <div class="gallery">
+        <label>
+            <input type="checkbox">
+            <img src="stage.jpg" alt="Stage 1">
+            <div class="lightbox"><img src="stage.jpg" alt="Stage 1"></div>
+        </label>
+        <label>
+            <input type="checkbox">
+            <img src="stage2.jpg" alt="Stage 2">
+            <div class="lightbox"><img src="stage2.jpg" alt="Stage 2"></div>
+        </label>
+        <label>
+            <input type="checkbox">
+            <img src="stage3.HEIC" alt="Stage 3">
+            <div class="lightbox"><img src="stage3.jpg" alt="Stage 3"></div>
+        </label>
+        <label>
+            <input type="checkbox">
+            <img src="stage4.jpg" alt="Stage 4">
+            <div class="lightbox"><img src="stage4.jpg" alt="Stage 4"></div>
+        </label>
+        <label>
+            <input type="checkbox">
+            <img src="stage5.jpg" alt="Stage 5">
+            <div class="lightbox"><img src="stage5.jpg" alt="Stage 5"></div>
+        </label>
+        <label>
+            <input type="checkbox">
+            <img src="stage6.jpg" alt="Stage 6">
+            <div class="lightbox"><img src="stage6.jpg" alt="Stage 6"></div>
+        </label>
+    </div>
+
+</div>
+<div style="
+    margin-top: 120px;
+    padding: 25px 30px;
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: left;
+
+    color: #ff1a1a;
+    opacity: 1;
+
+    text-shadow:
+        0 0 4px #ff1a1a,
+        0 0 8px #ff1a1a,
+        0 0 16px rgba(255,26,26,0.9),
+        0 0 32px rgba(255,26,26,0.6);
+
+    filter: blur(0.4px);
+">
+    © 2025 Hauldebaum William<br>
+    HEAJ – Relations publiques / Journalisme<br>
+    Bachelier 3e année<br>
+    hauldebaum_william@icloud.com
+</div>
+</body>
+</html>
